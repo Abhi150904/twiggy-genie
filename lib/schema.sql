@@ -57,6 +57,17 @@ CREATE TABLE IF NOT EXISTS cart_items (
   PRIMARY KEY (user_id, dish_id)
 );
 
+-- Names of friends who added this dish through a group link. Untrusted text: shown on web pages, never sent to a model.
+ALTER TABLE cart_items ADD COLUMN IF NOT EXISTS added_by text[] NOT NULL DEFAULT '{}';
+
+-- One open group order per host. Anyone with the code can add dishes to the host's cart.
+CREATE TABLE IF NOT EXISTS group_orders (
+  user_id uuid PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+  code text NOT NULL UNIQUE,
+  restaurant_id text NOT NULL REFERENCES restaurants,
+  expires_at timestamptz NOT NULL
+);
+
 -- One live confirmation per user: a new preview replaces the old id.
 CREATE TABLE IF NOT EXISTS confirmations (
   user_id uuid PRIMARY KEY REFERENCES users ON DELETE CASCADE,

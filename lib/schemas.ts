@@ -48,6 +48,15 @@ export const profileSchema = z.object({
 });
 export type Profile = z.infer<typeof profileSchema>;
 
+/** What a friend sends from a group link: their own limits, and optionally a dish to add. */
+export const friendInput = profileSchema.pick({ diet: true, allergens: true }).extend({
+  pick: z.object({
+    name: z.string().trim().min(1).max(30),
+    dish_id: z.string().max(20),
+    quantity: z.number().int().min(1).max(10),
+  }).optional(),
+});
+
 export const credentialsSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(8).max(200),

@@ -29,6 +29,7 @@ export const POST = authed(async (user, req) => {
       tools: guardPlaceOrder(await mcp.tools(), approvedConfirmation(messages)),
       stopWhen: isStepCount(12),
       abortSignal: req.signal,
+      timeout: { stepMs: 30_000 }, // a stalled call must not hang the chat; firstChunkMs does not fire with this provider
       onEnd: close,
       onError: close,
       onAbort: close,
@@ -41,7 +42,10 @@ export const POST = authed(async (user, req) => {
           console.error(e);
           return "Genie could not reach its language model. Please try again.";
         },
-      }),
+      }).pipeThrough(new TransformStream({
+        // A timeout arrives as a silent abort; tell the user instead.
+        transform: (chunk, out) => out.enqueue(chunk.type === "abort" ? { type: "error", errorText: "Genie took too long. Please send that again." } : chunk),
+      })),
     });
   } catch (e) {
     await close();

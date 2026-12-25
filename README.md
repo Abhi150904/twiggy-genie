@@ -83,15 +83,17 @@ All 40 sample intents, run end to end on 2026-12-25 with `gpt-6-luna` against a 
 |---|---|
 | Task success | 40/40 |
 | Constraint violations | 0 |
-| Average tool calls per intent | 2.8 |
-| Latency per reply | 5.4 s average, 8.5 s at the 95th percentile |
-| Cost | $0.0582 in total, $0.00145 per intent |
+| Average tool calls per intent | 2.7 |
+| Latency per reply | 4.7 s average, 8.6 s at the 95th percentile |
+| Cost | $0.0576 in total, $0.00144 per intent |
 
 Nothing failed in this run, but answers vary between runs, so expect an occasional miss.
 
 **How it judges.** Each intent gets a fresh user, who answers "yes" when a preview is shown. Orders are checked against the raw dataset, not against Genie's claims. Intents marked "refuse or alternative" pass if Genie replies and nothing unsafe is ordered, so read those replies too. Some requests are on no open menu in that city, such as Paneer Biryani in Pune (#5). They pass if Genie replies and breaks no rule, which means #5 does not reach the ₹2,000 rule. That rule is covered by `npm test`.
 
 **One failure and its fix.** The first full run scored 38/40. Two "jain food, gluten free" requests failed because Genie searched for the word "jain", which is in no dish name. Search now matches the Jain and vegetarian labels too. The next run scored 37/40: a new prompt line made Genie ask a question when only a diet was given. Naming a diet now counts as enough to act on.
+
+**Against the live site.** An earlier run on Vercel scored 39/40 with no violations. One request hung for two minutes. Model steps now stop after 30 seconds and Genie asks the user to try again.
 
 ## Feature status
 
@@ -106,9 +108,11 @@ Nothing failed in this run, but answers vary between runs, so expect an occasion
 | G1 | Streaming replies with tool trace | Done |
 | G2 | Preference memory from past orders | Done |
 | G3 | Live order tracking in the chat (SSE) | Done |
-| Bonus | Voice in and out, Hinglish, time-of-day suggestions | Built; voice needs Chrome, Edge or Safari |
+| Bonus | Voice in and out, Hinglish, time-of-day suggestions, group orders from a shared link | Done; voice needs Chrome, Edge or Safari |
 
 Known limits: distance is measured from the city centre, because addresses are not geocoded. Order statuses run on a compressed four-minute clock. There is no rate limiting.
+
+**Try a group order:** add a dish, press "Invite friends" under the cart, and open the link in a private window. Friends need no account.
 
 ## AI usage log
 

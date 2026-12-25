@@ -32,9 +32,10 @@ Genie has no private path to the data. It connects to `/mcp` with the user's own
 | `tokens` | SHA-256 of each bearer or session token, with expiry |
 | `cart_items` | One cart per user, keyed by user and dish |
 | `confirmations` | At most one live confirmation per user |
+| `group_orders` | At most one open group link per host, with expiry |
 | `orders`, `order_items` | Orders with the price at order time |
 
-Every query on carts, confirmations and orders filters by the user taken from the token. No tool or route accepts a user id.
+Every query on carts, confirmations and orders filters by the user taken from the token. No tool or route accepts a user id. The one exception to the token is a group link, described below.
 
 ## Why the confirmation id lives in code
 
@@ -52,6 +53,15 @@ Diet, allergens, closed restaurants and city are checked in `add_to_cart`, again
 Prompt injection: restaurant descriptions are stored but never selected, so no model sees them. The confirmation gate would still hold if hostile text got through.
 
 An allergen the dataset does not label (for example sesame) is rejected at sign-up, because the app could not honestly promise to avoid it.
+
+## Group orders
+
+The host opens a link with a random 128-bit code that lasts three hours, or until they order or close it. Anyone with the link can see and add to that cart, but cannot remove dishes, order, or see the host's profile.
+
+- A dish must be safe for both the friend and the host. The server checks both on every add.
+- A friend's pick changes the cart, so any preview the host already has stops working. The host must see and approve the new one.
+- Friends' names appear only on web pages. They are never returned by the MCP tools, so a name cannot carry instructions to a model.
+- One friend's limits do not filter what others add. Everyone sees each dish's allergens.
 
 ## Ask or act
 

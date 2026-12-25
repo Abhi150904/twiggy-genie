@@ -261,6 +261,7 @@ export function placeOrder(user: User, confirmationId: string): Promise<z.infer<
     }
     await q("DELETE FROM cart_items WHERE user_id=$1", [user.id]);
     await q("DELETE FROM confirmations WHERE user_id=$1", [user.id]);
+    await q("DELETE FROM group_orders WHERE user_id=$1", [user.id]);
     return { placed: true, order: await getOrder(user, orderId, q), confirmation_id: null, message: `Order ${orderId} is placed` };
   });
 }

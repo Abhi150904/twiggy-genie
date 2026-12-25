@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Cart, Order } from "@/lib/schemas";
 import { api } from "./api";
 import { OrderCard, Receipt, statusLabel } from "./cards";
+import { GroupInvite } from "./group-invite";
 import { ProfileFields, type ProfileView, readProfile } from "./profile-fields";
 import { speak, useListening } from "./voice";
 
@@ -75,6 +76,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
   });
 
   // Refetch the cart whenever a tool call finishes, so the panel follows Genie live.
+  const [addedBy, setAddedBy] = useState<Record<string, string[]>>({});
   const finishedTools = messages.flatMap((m) => m.parts).filter((p) => p.type === "dynamic-tool" && p.state === "output-available").length;
   useEffect(refresh, [refresh, finishedTools]);
   useEffect(() => {
@@ -149,6 +151,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
               {cart.items.map((i) => (
                 <li key={i.dish_id}>
                   <span>{i.name}
+                    {addedBy[i.dish_id] && <span className="muted"><br />Added by {addedBy[i.dish_id].join(", ")}</span>}
                     <span className="stepper">
                       <button aria-label={`One less ${i.name}`} disabled={busy} onClick={() => setQuantity(i.dish_id, i.quantity - 1)}>−</button>
                       {i.quantity}
@@ -164,6 +167,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
             <button className="primary" disabled={busy} onClick={() => send("Preview my cart")}>Review order</button>
           </>
         )}
+        <GroupInvite cart={cart} onAddedBy={setAddedBy} onChange={refresh} />
         {orders.length > 0 && (
           <>
             <h2>Recent orders</h2>

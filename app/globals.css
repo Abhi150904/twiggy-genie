@@ -69,3 +69,7 @@ dialog form, dialog[open] { display: grid; gap: .9rem; }
   aside { border-left: 0; border-top: 1px solid var(--line); max-height: 34dvh; padding: .9rem 1.25rem; }
   header { padding: .5rem .75rem; } header button { padding: 0 .5rem; font-size: .85rem; } .composer button { padding: 0 .7rem; }
 }
+
+.group { border: 1px solid var(--line); border-radius: 12px; padding: .9rem; display: grid; gap: .6rem; }
+.friend { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.25rem; }
+.friend form, .friend section { display: grid; gap: .9rem; } .friend h1 { font-size: 2rem; } .friend .lines li { align-items: center; }

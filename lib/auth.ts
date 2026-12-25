@@ -9,7 +9,7 @@ export type User = {
   id: string; email: string | null; diet: Profile["diet"]; allergens: Allergen[]; city: City;
   address: string; lat: number; lng: number; budget: number | null;
 };
-const USER_COLUMNS = "u.id, u.email, u.diet, u.allergens, u.city, u.address, u.lat, u.lng, u.budget";
+export const USER_COLUMNS = "u.id, u.email, u.diet, u.allergens, u.city, u.address, u.lat, u.lng, u.budget";
 export const SESSION_COOKIE = "twiggy_session";
 export const TOKEN_DAYS = 45;
 

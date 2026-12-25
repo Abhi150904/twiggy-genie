@@ -6,21 +6,24 @@ type Db = { query: Query; tx: <T>(fn: (q: Query) => Promise<T>) => Promise<T> };
 
 async function connectPostgres(url: string): Promise<Db> {
   const { default: pg } = await import("pg");
-  const pool = new pg.Pool({ connectionString: url, max: 5 });
+  const pool = new pg.Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 10_000, query_timeout: 15_000 });
+  // Neon closes idle connections; without a listener that error would crash the process.
+  pool.on("error", (e) => console.error("idle database connection lost:", e.message));
   return {
     query: async (sql, params) => (await pool.query(sql, params)).rows,
     tx: async (fn) => {
       const client = await pool.connect();
+      let broken = false;
       try {
         await client.query("BEGIN");
         const result = await fn(async (sql, params) => (await client.query(sql, params)).rows);
         await client.query("COMMIT");
         return result;
       } catch (e) {
-        await client.query("ROLLBACK");
+        broken = await client.query("ROLLBACK").then(() => false, () => true);
         throw e;
       } finally {
-        client.release();
+        client.release(broken);
       }
     },
   };
