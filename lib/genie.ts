@@ -2,11 +2,14 @@ import type { ToolSet, UIMessage } from "ai";
 import type { User } from "./auth";
 import { listOrders, openCuisines } from "./commerce";
 
-// "kar do" counts only at the start: "do kar do" means "make it two".
-const YES = /^\s*((order|ऑर्डर)\s+)?(kar ?do\b|कर दो)|\b(yes|yep|yeah|yup|ok|okay|sure|confirm(ed)?|proceed|go ahead|place (it|the order|order)|order it|do it|done|haan?|han|ji|theek|thik|bilkul)\b|हाँ|हां|ठीक|जी|यस|ओके|कन्फर्म/i;
-const NO = /\b(no|nope|not|don'?t|do not|wait|stop|cancel|nahi+n?|nahin|mat|ruko)\b|नहीं|मत|रुको/i;
+// \b ignores Hindi letters, so "जी" would match inside "सब्जी". This matches whole words in both scripts.
+const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{M}])(?:${list})(?![\\p{L}\\p{M}])`, "iu");
+const YES = word("yes|yep|yeah|yup|ok|okay|sure|confirm(?:ed)?|proceed|go ahead|place (?:it|the order|order)|order it|do it|done|haa?n?|ji|theek|thik|bilkul|हाँ|हां|हा|ठीक|जी|यस|येस|यैस|ओके|ओक|कन्फर्म|कंफर्म|बिल्कुल|बिलकुल");
+const NO = word("no|nope|not|don['’]?t|do not|wait|stop|cancel|nahi+n?|mat|ruko|नहीं|नही|मत|रुको|कैंसल|कैंसिल");
+// "kar do" must be the whole message: "do kar do" means "make it two", and "order kar do 2 dosa" is a new request.
+const DO_IT = /^\s*(?:(?:please|प्लीज|order|ऑर्डर|आर्डर|place|प्लेस|book|बुक)\s+)*(?:kar\s?(?:do|de|dena|dijiye|dijie)|कर\s?(?:दो|दे|दें|देना|दीजिए|दीजिये))(?:\s+(?:please|प्लीज|na|ना|bhai|भाई|yaar|यार))*[\s.!।]*$/iu;
 /** Did the user's own message agree to order? Decided in code: a missed yes only costs one more question. */
-export const isYes = (text: string) => YES.test(text) && !NO.test(text);
+export const isYes = (text: string) => (YES.test(text) || DO_IT.test(text)) && !NO.test(text);
 
 const textOf = (m?: UIMessage) => m?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
 
@@ -32,7 +35,7 @@ export function guardPlaceOrder(tools: ToolSet, approved: string | null): ToolSe
       execute: async (input: { confirmation_id?: string }, options: never) =>
         approved && input.confirmation_id === approved
           ? place.execute!(input as never, options)
-          : { isError: true, content: [{ type: "text", text: "Blocked: the user has not said yes to this preview yet. Show the preview and wait for their reply." }] },
+          : { isError: true, content: [{ type: "text", text: approved ? "Blocked: this is not the preview the user said yes to. Show the newest preview and ask again." : "Blocked: the user has not said yes to this preview yet. Show the preview and wait for their reply." }] },
     } as ToolSet[string],
   };
 }
@@ -72,6 +75,7 @@ ORDERING
 3. preview_order after every cart change, passing max_total, max_eta_minutes, exclude_allergens and veg_only only when the user stated them in this chat. The usual budget is not a limit: still add what they asked for and preview it. The server then asks them twice.
 4. Show dishes, quantities, total and delivery time, then ask for a yes. End your turn there.
 5. Only when the user's next message says yes, call place_order with that id. If it returns placed=false, say why and ask once more.
+6. If the cart changed since the preview, the user or a friend in a group order added something. Say what is in the cart now and preview it again. If that breaks a limit the user stated, say so and ask whether to remove a dish or go over the limit this time. If they accept going over, preview without that limit.
 
 SAFETY
 - The server blocks unsafe dishes. Never argue with a block or work around it.

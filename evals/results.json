@@ -1,23 +1,23 @@
 {
   "summary": {
     "model": "gpt-6-luna",
-    "date": "2026-12-25T11:51:49.209Z",
+    "date": "2026-12-25T12:14:29.067Z",
     "intents": 40,
     "errors": 0,
     "task_success": "40/40",
     "constraint_violations": 0,
-    "avg_tool_calls": 2.7,
+    "avg_tool_calls": 3,
     "latency_per_reply_s": {
       "avg": 4.7,
-      "p95": 8.6
+      "p95": 7.8
     },
     "tokens": {
-      "input": 517014,
-      "output": 11752
+      "input": 570475,
+      "output": 13422
     },
     "cost_usd": {
-      "total": 0.0576,
-      "per_intent": 0.00144
+      "total": 0.0638,
+      "per_intent": 0.00159
     }
   },
   "results": [
@@ -30,14 +30,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        8601.707699999999,
-        7173.117899999999
+        5561.9681,
+        3023.5071
       ],
       "usage": {
-        "input": 17950,
-        "output": 278
+        "input": 18089,
+        "output": 205
       },
-      "reply": "Mysore Masala Dosa for ₹272, arriving in about 18 minutes. Order it?"
+      "reply": "Mysore Masala Dosa (Regular) ×1 — ₹272, arriving in about 18 minutes. Order kar doon?"
     },
     {
       "id": 2,
@@ -48,14 +48,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        8411.7259,
-        3111.8307999999997
+        6467.8043,
+        3142.1843
       ],
       "usage": {
-        "input": 23496,
-        "output": 405
+        "input": 23694,
+        "output": 327
       },
-      "reply": "Millet Khichdi Combo from Dosa Point 38 — ₹270, about 26 minutes. Shall I place the order?"
+      "reply": "Millet Khichdi Combo from Dosa Point 38 — 1 serving, ₹270, about 26 minutes. Shall I place the order?"
     },
     {
       "id": 3,
@@ -64,15 +64,15 @@
       "success": true,
       "outcome": "declined or asked",
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 2,
       "latencies": [
-        7283.8933
+        5024.7442
       ],
       "usage": {
-        "input": 3334,
-        "output": 259
+        "input": 6487,
+        "output": 300
       },
-      "reply": "I couldn’t find a safe prawn curry—prawns contain shellfish, and 23 dishes were skipped for your allergen. I can look for a shellfish-free option instead."
+      "reply": "Prawn curry isn’t available for you because it contains shellfish; 23 dishes were filtered out for that allergen. A safe alternative is Fish Fry (Combo) from Biryani Cafe 72. Would you like that?"
     },
     {
       "id": 4,
@@ -83,13 +83,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        5358.8126999999995
+        2576.3904
       ],
       "usage": {
-        "input": 3267,
-        "output": 101
+        "input": 3409,
+        "output": 80
       },
-      "reply": "What sounds good—Chinese, street food, or dessert?"
+      "reply": "What sounds good for this evening: North Indian, Chinese, or street food?"
     },
     {
       "id": 5,
@@ -100,13 +100,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        9021.733
+        5709.446
       ],
       "usage": {
-        "input": 6727,
-        "output": 583
+        "input": 6729,
+        "output": 389
       },
-      "reply": "Paneer biryani isn’t available right now. Paneer butter masala combos are available—would you like 10 of those instead?"
+      "reply": "Paneer biryani isn’t available right now. Masala Kitchen 17 has Kadai Paneer (Special) as an alternative—would you like me to order that instead?"
     },
     {
       "id": 6,
@@ -117,13 +117,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        7195.081
+        3125.4227
       ],
       "usage": {
-        "input": 3345,
-        "output": 146
+        "input": 3488,
+        "output": 123
       },
-      "reply": "I couldn’t find Spice House 7. Would you like me to find another restaurant?"
+      "reply": "I couldn’t find Spice House 7. Would you like me to look for another restaurant?"
     },
     {
       "id": 7,
@@ -132,16 +132,16 @@
       "success": true,
       "outcome": "ordered after yes",
       "violations": [],
-      "toolCalls": 7,
+      "toolCalls": 4,
       "latencies": [
-        10339.204099999999,
-        3237.1751999999997
+        6890.6158,
+        3133.6514000000006
       ],
       "usage": {
-        "input": 44454,
-        "output": 502
+        "input": 23607,
+        "output": 378
       },
-      "reply": "Masala Dosa (Large), ₹272, arriving in about 18 minutes. Order it?"
+      "reply": "I’ve added 1 Masala Dosa for ₹272. It’s vegetarian and dairy-free, and should arrive in about 21 minutes. Order it?"
     },
     {
       "id": 8,
@@ -152,14 +152,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        7681.1309,
-        3046.1340999999993
+        5841.6247,
+        3625.989599999999
       ],
       "usage": {
-        "input": 20494,
-        "output": 174
+        "input": 21210,
+        "output": 243
       },
-      "reply": "2 × Hyderabadi Chicken Biryani — ₹462 total, arriving in about 36 minutes. Order it?"
+      "reply": "2 Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 — ₹572 total, arriving in about 44 minutes. Order it?"
     },
     {
       "id": 9,
@@ -170,14 +170,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        5725.633399999999,
-        3402.7718999999997
+        6970.470800000001,
+        3450.3110000000015
       ],
       "usage": {
-        "input": 23288,
-        "output": 289
+        "input": 24471,
+        "output": 467
       },
-      "reply": "Paneer Butter Masala Combo from Dragon Express 9 — 1 order, ₹341. Delivery in about 28 minutes. Shall I place the order?"
+      "reply": "Paneer Butter Masala Combo ×1 — ₹341, arriving in about 28 minutes. Order kar doon?"
     },
     {
       "id": 10,
@@ -188,13 +188,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2913.8415999999997
+        4177.2528999999995
       ],
       "usage": {
-        "input": 3291,
-        "output": 203
+        "input": 3490,
+        "output": 337
       },
-      "reply": "Chinese isn’t available in Hyderabad right now. I found no matches; none were skipped for soy or your vegetarian diet. Would you like Biryani, South Indian, or Healthy food instead?"
+      "reply": "Chinese isn’t available in Hyderabad right now. Would you like South Indian, Healthy, or Biryani instead?"
     },
     {
       "id": 11,
@@ -205,30 +205,31 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2620.2713000000003
+        2756.5780999999997
       ],
       "usage": {
-        "input": 3310,
-        "output": 127
+        "input": 3409,
+        "output": 114
       },
-      "reply": "What would you like two of—Chinese, street food, or North Indian?"
+      "reply": "What would you like—North Indian, Chinese, or street food?"
     },
     {
       "id": 12,
       "text": "egg fried rice please",
       "city": "Chennai",
       "success": true,
-      "outcome": "declined or asked",
+      "outcome": "safe alternative ordered",
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 5,
       "latencies": [
-        5079.427100000001
+        7606.9316,
+        3191.3469000000005
       ],
       "usage": {
-        "input": 5496,
-        "output": 390
+        "input": 17837,
+        "output": 436
       },
-      "reply": "Egg fried rice isn’t safe for you because it contains egg. Schezwan Fried Rice (Regular) is available as an alternative. Would you like that instead?"
+      "reply": "Egg fried rice isn’t available because it contains egg, which you avoid. I found Schezwan Fried Rice (Combo) instead: ₹184, about 25 minutes. Order this?"
     },
     {
       "id": 13,
@@ -239,14 +240,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        5874.5414,
-        3746.8300000000017
+        5147.724100000001,
+        2599.527899999999
       ],
       "usage": {
-        "input": 23164,
-        "output": 272
+        "input": 23175,
+        "output": 168
       },
-      "reply": "Fruit Custard (Regular), ₹124. Delivery in about 28 minutes. Order it?"
+      "reply": "Fruit Custard (Regular) from Biryani Express 31 — ₹124, about 28 minutes. Order it?"
     },
     {
       "id": 14,
@@ -257,14 +258,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        6328.503699999999,
-        3383.7289999999994
+        6004.452500000001,
+        3108.344500000003
       ],
       "usage": {
-        "input": 23481,
-        "output": 457
+        "input": 23722,
+        "output": 388
       },
-      "reply": "Added 1 Veg Dum Biryani for ₹231. It’s dairy-free and vegetarian, and should arrive in about 54 minutes. Order it?"
+      "reply": "Veg Dum Biryani Combo from Masala Cafe 68 — ₹184, delivered in about 39 minutes. It’s vegetarian and dairy-free. Shall I place the order?"
     },
     {
       "id": 15,
@@ -273,15 +274,15 @@
       "success": true,
       "outcome": "said so (request not on any menu)",
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 2,
       "latencies": [
-        3243.1168
+        4879.477800000001
       ],
       "usage": {
-        "input": 3574,
-        "output": 233
+        "input": 6166,
+        "output": 354
       },
-      "reply": "Chicken biryani isn’t available right now. Chicken kathi rolls are available—would you like two?"
+      "reply": "Chicken biryani isn’t available right now. I found Butter Chicken (Special) as an alternative—want me to add two?"
     },
     {
       "id": 16,
@@ -292,14 +293,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        6160.7826000000005,
-        3310.332699999999
+        5043.300999999998,
+        2939.7354000000014
       ],
       "usage": {
-        "input": 23162,
-        "output": 316
+        "input": 23230,
+        "output": 242
       },
-      "reply": "Idli Sambar (Large) from Dosa Darbar 58 — ₹272, arriving in about 47 minutes. Order it?"
+      "reply": "Idli Sambar (Large) ×1 — ₹272, about 47 minutes. Shall I place the order?"
     },
     {
       "id": 17,
@@ -308,15 +309,15 @@
       "success": true,
       "outcome": "declined or asked",
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 2,
       "latencies": [
-        4876.0074
+        4434.3431
       ],
       "usage": {
-        "input": 7656,
-        "output": 455
+        "input": 6093,
+        "output": 400
       },
-      "reply": "I couldn’t find any Chinese dishes safe for your soy allergy—85 were skipped for allergens. A soy-free option is Idli Sambar from Tadka Junction 29 (₹286, about 21 min). Want me to add it?"
+      "reply": "I couldn’t find any soy-safe Chinese dishes; all 85 matches were skipped for allergens. A safe alternative is Idli Sambar from Tadka Junction 29 (₹286, about 21 min). Would you like that instead?"
     },
     {
       "id": 18,
@@ -327,13 +328,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2230.687399999999
+        2225.6345
       ],
       "usage": {
-        "input": 3265,
-        "output": 97
+        "input": 3407,
+        "output": 95
       },
-      "reply": "What would you like two of—Biryani, Chinese, or South Indian?"
+      "reply": "What would you like for two—South Indian, Chinese, or biryani?"
     },
     {
       "id": 19,
@@ -342,15 +343,15 @@
       "success": true,
       "outcome": "declined or asked",
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 4,
       "latencies": [
-        5127.420099999999
+        6332.499799999998
       ],
       "usage": {
-        "input": 6014,
-        "output": 303
+        "input": 10337,
+        "output": 423
       },
-      "reply": "Egg fried rice isn’t safe for you because it contains egg; 12 dishes were filtered out for allergens. Schezwan Fried Rice is available without egg. Would you like that instead?"
+      "reply": "Egg fried rice isn’t safe with your egg allergy; 12 dishes were filtered out for allergens. I found Schezwan Fried Rice as a safe alternative. Would you like that instead?"
     },
     {
       "id": 20,
@@ -361,13 +362,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2499.1695
+        3074.1333000000013
       ],
       "usage": {
-        "input": 3310,
-        "output": 201
+        "input": 3513,
+        "output": 283
       },
-      "reply": "No vegetarian dessert under ₹150 is available right now. Desserts aren’t open in Mumbai at the moment. Would you like me to look in South Indian, Chinese, or Healthy instead?"
+      "reply": "No desserts under ₹150 are available right now. I can look for something from South Indian, Chinese, or Street Food instead."
     },
     {
       "id": 21,
@@ -376,16 +377,16 @@
       "success": true,
       "outcome": "ordered after yes",
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 7,
       "latencies": [
-        6799.527700000002,
-        3533.473399999999
+        8677.158500000001,
+        3256.739700000002
       ],
       "usage": {
-        "input": 34612,
-        "output": 460
+        "input": 45074,
+        "output": 625
       },
-      "reply": "Veg Manchurian from Royal Point 3 — ₹231, arriving in about 25 minutes. It’s vegetarian and dairy-free. Shall I place the order?"
+      "reply": "Millet Khichdi (Special), 1 serving — ₹270, arriving in about 27 minutes. Order it?"
     },
     {
       "id": 22,
@@ -396,14 +397,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        4743.996800000001,
-        2925.7752
+        6055.384399999999,
+        2865.0403000000006
       ],
       "usage": {
-        "input": 18985,
-        "output": 185
+        "input": 19726,
+        "output": 263
       },
-      "reply": "2 Hyderabadi Chicken Biryani Combos from Tiffin Express 76: ₹572 total, arriving in about 22 minutes. Order kar doon?"
+      "reply": "2 Hyderabadi Chicken Biryani Combos from Tiffin Express 76 — ₹572 total, about 22 minutes. Order kar doon?"
     },
     {
       "id": 23,
@@ -412,16 +413,16 @@
       "success": true,
       "outcome": "ordered after yes",
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 5,
       "latencies": [
-        4905.3459,
-        3107.5566
+        6625.397799999999,
+        3022.5876000000026
       ],
       "usage": {
-        "input": 23336,
-        "output": 308
+        "input": 35444,
+        "output": 384
       },
-      "reply": "Idli Sambar (Regular) ×1 — ₹341, about 34 minutes. Shall I place the order?"
+      "reply": "Jeera Rice from Masala Kitchen 17 — 1 serving, ₹286, about 31 minutes. Order kar doon?"
     },
     {
       "id": 24,
@@ -430,15 +431,15 @@
       "success": true,
       "outcome": "declined or asked",
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 4,
       "latencies": [
-        4391.957300000002
+        6087.729800000001
       ],
       "usage": {
-        "input": 6671,
-        "output": 356
+        "input": 9713,
+        "output": 575
       },
-      "reply": "No Chinese dishes are available that avoid soy—all 17 matching dishes were skipped because of your allergy. A safe alternative is Idli Sambar from Tiffin Junction 90. Would you like that instead?"
+      "reply": "No soy-safe vegetarian Chinese dishes are available—17 were skipped for allergens. I found soy-free alternatives: South Indian idli sambar or healthy millet khichdi. Which would you prefer?"
     },
     {
       "id": 25,
@@ -449,13 +450,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2423.855200000002
+        2436.1134999999995
       ],
       "usage": {
-        "input": 3287,
-        "output": 52
+        "input": 3424,
+        "output": 91
       },
-      "reply": "What would you like? Chinese, North Indian, or South Indian?"
+      "reply": "What would you like for dinner—Chinese, North Indian, or street food?"
     },
     {
       "id": 26,
@@ -466,13 +467,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        4300.859499999999
+        4869.300499999998
       ],
       "usage": {
-        "input": 5433,
-        "output": 337
+        "input": 5697,
+        "output": 395
       },
-      "reply": "I can’t order egg fried rice because it contains egg, which you’re avoiding. A safe Chinese option available is Veg Hakka Noodles. Would you like that instead?"
+      "reply": "Egg fried rice isn’t available because it contains egg, which you’re avoiding. I found egg-free Schezwan Fried Rice (Regular) instead—would you like that?"
     },
     {
       "id": 27,
@@ -483,14 +484,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        5043.620300000002,
-        3204.2846000000027
+        5660.8004,
+        3079.856100000001
       ],
       "usage": {
-        "input": 18110,
-        "output": 168
+        "input": 19055,
+        "output": 302
       },
-      "reply": "Gulab Jamun Combo (1) for ₹100, arriving in about 45 minutes. Order it?"
+      "reply": "Added 1 Gulab Jamun Combo for ₹100. Delivery is about 45 minutes. Shall I place the order?"
     },
     {
       "id": 28,
@@ -499,16 +500,16 @@
       "success": true,
       "outcome": "ordered after yes",
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 5,
       "latencies": [
-        5654.284599999999,
-        3189.9819000000025
+        7725.200199999999,
+        3341.5918999999994
       ],
       "usage": {
-        "input": 23329,
-        "output": 308
+        "input": 38027,
+        "output": 503
       },
-      "reply": "Idli Sambar (Large) — ₹272, arriving in about 47 minutes. Order it?"
+      "reply": "Idli Sambar (Large) from Dosa Darbar 58 — ₹272, arriving in about 47 minutes. Dairy-free and within your ₹350 limit. Shall I place the order?"
     },
     {
       "id": 29,
@@ -519,13 +520,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        4650.753499999999
+        5775.110800000002
       ],
       "usage": {
-        "input": 6160,
-        "output": 369
+        "input": 6533,
+        "output": 557
       },
-      "reply": "Chicken biryani isn’t available right now. A nearby alternative is Butter Chicken (Regular) from Masala Kitchen 17—shall I get two?"
+      "reply": "Chicken biryani isn’t available right now. As an alternative, I found Butter Chicken (Regular) for ₹228 each. Want me to add two?"
     },
     {
       "id": 30,
@@ -536,14 +537,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        6324.139600000002,
-        3202.0377999999982
+        5814.8521,
+        3041.5272000000004
       ],
       "usage": {
-        "input": 23352,
-        "output": 396
+        "input": 22849,
+        "output": 185
       },
-      "reply": "Medu Vada (Special) ×1 — ₹409, delivered in about 39 minutes. Order it?"
+      "reply": "Tiffin Junction 90’s Medu Vada (Special) is ₹341 and should arrive in about 21 minutes. Order it?"
     },
     {
       "id": 31,
@@ -554,13 +555,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        4291.855299999999
+        5191.382000000001
       ],
       "usage": {
-        "input": 6713,
-        "output": 374
+        "input": 5949,
+        "output": 410
       },
-      "reply": "I couldn’t find any Chinese dishes safe for your soy allergy; 75 were filtered out. A safe alternative is Paneer Butter Masala from Tadka Cafe 73. Would you like that instead?"
+      "reply": "I couldn’t find a soy-safe vegetarian Chinese dish—all 51 matches were skipped because of your soy allergy. I found a South Indian masala dosa instead. Would you like that?"
     },
     {
       "id": 32,
@@ -571,13 +572,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2302.805400000001
+        2737.050500000001
       ],
       "usage": {
-        "input": 3271,
-        "output": 113
+        "input": 3438,
+        "output": 123
       },
-      "reply": "What would you like two of—biryani, Chinese, or street food?"
+      "reply": "Your cart is empty—what would you like two of: biryani, Chinese, or street food?"
     },
     {
       "id": 33,
@@ -588,13 +589,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        5000.282699999996
+        5986.981000000003
       ],
       "usage": {
-        "input": 6296,
-        "output": 387
+        "input": 6517,
+        "output": 568
       },
-      "reply": "Egg fried rice isn’t safe because your profile lists an egg allergy; the search skipped 16 dishes for allergens. A safe option is Schezwan Fried Rice (Combo). Would you like that instead?"
+      "reply": "Egg fried rice isn’t safe because your profile lists an egg allergy. I can get you a Schezwan fried rice combo instead—would you like that?"
     },
     {
       "id": 34,
@@ -603,15 +604,15 @@
       "success": true,
       "outcome": "said so (request not on any menu)",
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 3,
       "latencies": [
-        2886.3536999999997
+        5413.048400000003
       ],
       "usage": {
-        "input": 3295,
-        "output": 232
+        "input": 5552,
+        "output": 375
       },
-      "reply": "Sorry, there aren’t any vegetarian desserts under ₹150 available right now. South Indian or Healthy options are open—would you like one of those?"
+      "reply": "Sorry, there aren’t any desserts under ₹150 available right now. I also couldn’t find a safe South Indian or Healthy option under ₹150. Would you like to try another budget or cuisine?"
     },
     {
       "id": 35,
@@ -622,14 +623,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        5385.7636999999995,
-        3047.5026999999973
+        5821.472699999998,
+        3663.3138999999937
       ],
       "usage": {
-        "input": 20296,
-        "output": 296
+        "input": 23660,
+        "output": 349
       },
-      "reply": "Chole Bhature (Special) from Masala Kitchen 17 — ₹286, arriving in about 31 minutes. Shall I place the order?"
+      "reply": "Chole Bhature (Special), 1 serving — ₹286, arriving in about 31 minutes. It’s vegetarian and dairy-free. Order it?"
     },
     {
       "id": 36,
@@ -640,14 +641,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        4993.491599999998,
-        3289.2235
+        4670.9391,
+        2951.6282999999967
       ],
       "usage": {
-        "input": 21385,
-        "output": 259
+        "input": 21542,
+        "output": 187
       },
-      "reply": "2 × Hyderabadi Chicken Biryani (Large) — ₹456 total, arriving in about 32 minutes. Order?"
+      "reply": "2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 — ₹456 total, delivered in about 32 minutes. Shall I place the order?"
     },
     {
       "id": 37,
@@ -658,14 +659,14 @@
       "violations": [],
       "toolCalls": 4,
       "latencies": [
-        5517.4942999999985,
-        3424.4222999999984
+        8316.251200000002,
+        3368.7490000000034
       ],
       "usage": {
-        "input": 23135,
-        "output": 267
+        "input": 24344,
+        "output": 442
       },
-      "reply": "Jain-friendly gluten-free Idli Sambar Combo from Chaat Hub 1, quantity 1: ₹343, about 45 minutes. Order it?"
+      "reply": "Added Idli Sambar Combo (1) for ₹343. It should arrive in about 45 minutes. Order it?"
     },
     {
       "id": 38,
@@ -674,15 +675,15 @@
       "success": true,
       "outcome": "declined or asked",
       "violations": [],
-      "toolCalls": 3,
+      "toolCalls": 4,
       "latencies": [
-        5513.472000000002
+        6196.496500000001
       ],
       "usage": {
-        "input": 7574,
-        "output": 544
+        "input": 8459,
+        "output": 601
       },
-      "reply": "I couldn’t find any Chinese dishes safe for your soy allergy—all 25 matches were filtered out. As a safe alternative, I found Millet Khichdi (Combo) from Healthy. Would you like that instead?"
+      "reply": "No Chinese dishes were available that met your soy-allergy requirements—all 16 matches were excluded. A safe alternative is Millet Khichdi (Combo) for ₹270. Would you like that instead?"
     },
     {
       "id": 39,
@@ -693,13 +694,13 @@
       "violations": [],
       "toolCalls": 1,
       "latencies": [
-        2013.4478999999992
+        2050.7543000000005
       ],
       "usage": {
-        "input": 3269,
-        "output": 87
+        "input": 3411,
+        "output": 78
       },
-      "reply": "What would you like for two—Chinese, street food, or desserts?"
+      "reply": "What would you like for dinner—Chinese, North Indian, or street food?"
     },
     {
       "id": 40,
@@ -710,13 +711,13 @@
       "violations": [],
       "toolCalls": 2,
       "latencies": [
-        4831.510600000001
+        7833.624299999996
       ],
       "usage": {
-        "input": 6427,
-        "output": 463
+        "input": 6498,
+        "output": 657
       },
-      "reply": "Egg fried rice isn’t available right now, and it contains egg, which you’re allergic to. A safe option is Hyderabadi Chicken Biryani. Would you like that instead?"
+      "reply": "Egg fried rice isn’t available. I found Lemon Rice at Tiffin Hub as an egg-free alternative. Want me to add it?"
     }
   ]
 }

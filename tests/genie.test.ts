@@ -8,8 +8,8 @@ const tool = (toolName: string, confirmation_id: string | null) =>
   ({ id: "a", role: "assistant", parts: [{ type: "dynamic-tool", toolName, toolCallId: "1", state: "output-available", input: {}, output: { structuredContent: { confirmation_id } } }] }) as unknown as UIMessage;
 
 test("yes and no, in English and Hinglish", () => {
-  for (const t of ["yes", "Yes please!", "ok go ahead", "haan kar do", "theek hai", "हाँ", "यस", "ओके कर दो", "kar do", "order kar do", "कर दो"]) assert.ok(isYes(t), t);
-  for (const t of ["no", "make it two", "don't place it", "nahi", "नहीं मत कर दो", "do kar do", "दो कर दो", "dosa mangwa do", "ok wait", "what is the rating?"]) assert.ok(!isYes(t), t);
+  for (const t of ["yes", "Yes please!", "ok go ahead", "haan kar do", "theek hai", "हाँ", "यस", "ओके कर दो", "kar do", "order kar do", "कर दो", "येस", "प्लेस कर दो", "ऑर्डर प्लेस कर दो", "order place kar do please", "कर दीजिए", "हां जी", "ठीक है।"]) assert.ok(isYes(t), t);
+  for (const t of ["no", "make it two", "don't place it", "nahi", "नहीं मत कर दो", "do kar do", "दो कर दो", "dosa mangwa do", "ok wait", "what is the rating?", "सब्जी भी डालो", "पायसम चाहिए", "order kar do 2 dosa", "कीमत क्या है", "जल्दी कर दो"]) assert.ok(!isYes(t), t);
 });
 
 test("place_order runs only for the id the user just approved", async () => {

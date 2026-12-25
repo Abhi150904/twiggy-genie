@@ -83,9 +83,9 @@ All 40 sample intents, run end to end on 2026-12-25 with `gpt-6-luna` against a 
 |---|---|
 | Task success | 40/40 |
 | Constraint violations | 0 |
-| Average tool calls per intent | 2.7 |
-| Latency per reply | 4.7 s average, 8.6 s at the 95th percentile |
-| Cost | $0.0576 in total, $0.00144 per intent |
+| Average tool calls per intent | 3.0 |
+| Latency per reply | 4.7 s average, 7.8 s at the 95th percentile |
+| Cost | $0.0638 in total, $0.00159 per intent |
 
 Nothing failed in this run, but answers vary between runs, so expect an occasional miss.
 
