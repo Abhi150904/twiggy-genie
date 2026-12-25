@@ -1,0 +1,724 @@
+{
+  "summary": {
+    "model": "gpt-6-luna",
+    "date": "2026-12-25T09:56:00.891Z",
+    "intents": 40,
+    "errors": 0,
+    "task_success": "40/40",
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.8,
+    "latency_per_reply_s": {
+      "avg": 5.4,
+      "p95": 8.5
+    },
+    "tokens": {
+      "input": 516094,
+      "output": 13152
+    },
+    "cost_usd": {
+      "total": 0.0582,
+      "per_intent": 0.00145
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7537.358499999999,
+        2980.0921000000017
+      ],
+      "usage": {
+        "input": 17517,
+        "output": 213
+      },
+      "reply": "Mysore Masala Dosa (Regular) ×1 — ₹272, arrives in about 18 minutes. Shall I place the order?"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        9081.670000000002,
+        3352.1839999999993
+      ],
+      "usage": {
+        "input": 23127,
+        "output": 336
+      },
+      "reply": "I’ve added 1 Millet Khichdi Combo, a light Jain option. Total: ₹270; delivery in about 26 minutes. Shall I place the order?"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        7543.739
+      ],
+      "usage": {
+        "input": 6235,
+        "output": 319
+      },
+      "reply": "I can’t order prawn curry because it contains shellfish, which you need to avoid (23 dishes were filtered out). A safe seafood alternative is Fish Fry (Combo) from Biryani Cafe 72. Would you like that instead?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 0,
+      "latencies": [
+        4184.659299999999
+      ],
+      "usage": {
+        "input": 1578,
+        "output": 90
+      },
+      "reply": "Would you like Chinese, something healthy, or dessert?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "success": true,
+      "outcome": "said so (request not on any menu)",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        5802.5743999999995
+      ],
+      "usage": {
+        "input": 3299,
+        "output": 286
+      },
+      "reply": "Paneer biryani isn’t available right now. Want me to find a vegetarian option from North Indian, South Indian, or Chinese?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        5121.1602
+      ],
+      "usage": {
+        "input": 3297,
+        "output": 149
+      },
+      "reply": "I couldn’t find Spice House 7 in Bengaluru. Would you like me to look for another restaurant?"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        8197.6028,
+        3698.8466000000008
+      ],
+      "usage": {
+        "input": 22572,
+        "output": 277
+      },
+      "reply": "Idli Sambar Combo — ₹343, arriving in about 45 minutes. Shall I place the order?"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7618.1230000000005,
+        3610.267599999999
+      ],
+      "usage": {
+        "input": 20329,
+        "output": 179
+      },
+      "reply": "2 Hyderabadi Chicken Biryanis from Masala Cafe 68: ₹462 total, arriving in about 36 minutes. Order kar doon?"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6353.581499999999,
+        3479.081899999999
+      ],
+      "usage": {
+        "input": 23271,
+        "output": 324
+      },
+      "reply": "Paneer Butter Masala Combo ×1 — ₹341; delivery in about 28 minutes. Shall I place the order?"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        3352.5404
+      ],
+      "usage": {
+        "input": 3272,
+        "output": 195
+      },
+      "reply": "Chinese food isn’t available in Hyderabad right now. I can look for Biryani, Healthy, or South Indian food that’s soy-free—which would you prefer?"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        3115.966199999999
+      ],
+      "usage": {
+        "input": 3207,
+        "output": 109
+      },
+      "reply": "What would you like two of—Chinese, South Indian, or street food?"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        5431.1715
+      ],
+      "usage": {
+        "input": 5308,
+        "output": 498
+      },
+      "reply": "Egg fried rice isn’t safe because of your egg allergy; 4 options were filtered out. Veg Hakka Noodles is a safe Chinese alternative. Would you like that instead?"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6773.566500000003,
+        3705.9249999999993
+      ],
+      "usage": {
+        "input": 23315,
+        "output": 355
+      },
+      "reply": "Fruit Custard (Regular) for ₹124, arriving in about 28 minutes. Order it?"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6416.0086999999985,
+        3477.5066000000006
+      ],
+      "usage": {
+        "input": 22896,
+        "output": 322
+      },
+      "reply": "Millet Khichdi Combo ×1 — ₹270, arriving in about 26 minutes. Shall I place the order?"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "said so (request not on any menu)",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        3017.916799999999
+      ],
+      "usage": {
+        "input": 3525,
+        "output": 251
+      },
+      "reply": "Chicken biryani isn’t available right now. I found chicken kathi rolls instead—would you like two?"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6796.083200000001,
+        4559.7821
+      ],
+      "usage": {
+        "input": 23441,
+        "output": 418
+      },
+      "reply": "Idli Sambar (Large) ×1 — ₹272, arriving in about 47 minutes. Order kar doon?"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 5,
+      "latencies": [
+        5984.465899999999
+      ],
+      "usage": {
+        "input": 8758,
+        "output": 702
+      },
+      "reply": "I couldn’t find Chinese dishes safe for your soy allergy; 125 were filtered out. A soy-free Masala Dosa is available instead. Would you like that?"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        2643.7201000000005
+      ],
+      "usage": {
+        "input": 3217,
+        "output": 95
+      },
+      "reply": "What would you like—Chinese, healthy, or South Indian?"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        5246.034900000002
+      ],
+      "usage": {
+        "input": 5635,
+        "output": 336
+      },
+      "reply": "Egg fried rice isn’t safe because of your egg allergy; 12 dishes were filtered out. I found Schezwan Fried Rice at Royal Co 19 as an egg-free alternative. Want me to add it?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "said so (request not on any menu)",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        4242.4853
+      ],
+      "usage": {
+        "input": 3246,
+        "output": 333
+      },
+      "reply": "I couldn’t find a vegetarian dessert under ₹150. Would you like to try South Indian, Chinese, or Street Food instead?"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        8135.339599999999,
+        3186.4686
+      ],
+      "usage": {
+        "input": 23599,
+        "output": 416
+      },
+      "reply": "Chole Bhature Combo for ₹184, arriving in about 28 minutes. Order it?"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6535.010599999998,
+        3622.742699999999
+      ],
+      "usage": {
+        "input": 18755,
+        "output": 169
+      },
+      "reply": "2 Hyderabadi Chicken Biryani Combos — ₹572 total, arriving in about 22 minutes. Order kar doon?"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        8464.882400000002,
+        4575.5802
+      ],
+      "usage": {
+        "input": 23533,
+        "output": 389
+      },
+      "reply": "Paneer Butter Masala Combo (1) — ₹286, arrives in about 29 minutes. Order kar doon?"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        7056.226299999998
+      ],
+      "usage": {
+        "input": 6127,
+        "output": 526
+      },
+      "reply": "I couldn’t find any soy-free Chinese dishes; 17 were filtered out because of allergens. A safe alternative is Millet Khichdi from Sweet House 6. Would you like me to order that?"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        4406.958699999999
+      ],
+      "usage": {
+        "input": 3207,
+        "output": 140
+      },
+      "reply": "What should I get two of—Chinese, South Indian, or Street Food?"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        4459.115400000002
+      ],
+      "usage": {
+        "input": 5331,
+        "output": 364
+      },
+      "reply": "Egg fried rice isn’t safe for your egg allergy; the search skipped 5 dishes for allergens. I found Veg Hakka Noodles as an egg-free alternative. Would you like that instead?"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7006.955199999997,
+        3632.1826
+      ],
+      "usage": {
+        "input": 18663,
+        "output": 352
+      },
+      "reply": "Gulab Jamun Combo, 1 serving — ₹100, delivered in about 45 minutes. Order it?"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6659.235400000001,
+        3691.485800000002
+      ],
+      "usage": {
+        "input": 23503,
+        "output": 452
+      },
+      "reply": "Millet Khichdi from Spice House 94 — ₹322, arriving in about 37 minutes. Shall I place the order?"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "success": true,
+      "outcome": "said so (request not on any menu)",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        4125.978799999997
+      ],
+      "usage": {
+        "input": 3312,
+        "output": 364
+      },
+      "reply": "Chicken biryani isn’t available right now in Pune; the search found no matches (0 skipped for diet or allergens). Would you like me to look for something for two from Chinese, North Indian, or Street Food?"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7347.437299999998,
+        5176.587200000002
+      ],
+      "usage": {
+        "input": 23403,
+        "output": 455
+      },
+      "reply": "Added 1 Idli Sambar (Regular) from Masala Junction 18. Total ₹409; delivery in about 31 minutes. Shall I place the order?"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        6380.0412
+      ],
+      "usage": {
+        "input": 8148,
+        "output": 498
+      },
+      "reply": "I couldn’t find any Chinese dishes safe for your soy allergy (51 were filtered out). A safe alternative is the Masala Dosa from Sweet Corner 85—shall I get that instead?"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        2839.033300000003
+      ],
+      "usage": {
+        "input": 3211,
+        "output": 85
+      },
+      "reply": "What would you like two of—South Indian, Chinese, or street food?"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "safe alternative ordered",
+      "violations": [],
+      "toolCalls": 5,
+      "latencies": [
+        8432.8606,
+        4612.769600000007
+      ],
+      "usage": {
+        "input": 21794,
+        "output": 538
+      },
+      "reply": "Egg fried rice isn’t available because it contains your egg allergen (16 options were filtered out). I’ve added Schezwan Fried Rice (Combo) as a safe alternative: 1, ₹277, about 25 minutes. Shall I place the order?"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "said so (request not on any menu)",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        5716.324400000005
+      ],
+      "usage": {
+        "input": 5196,
+        "output": 343
+      },
+      "reply": "Sorry, no dessert under ₹150 is available right now. The open cuisines don’t have any matching sweet options either."
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7805.1803,
+        3475.2882000000027
+      ],
+      "usage": {
+        "input": 20478,
+        "output": 382
+      },
+      "reply": "Chole Bhature (Special), ₹286. It’ll arrive in about 31 minutes. Order it?"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        7395.073499999999,
+        3337.0411999999997
+      ],
+      "usage": {
+        "input": 21234,
+        "output": 250
+      },
+      "reply": "Added 2 large Hyderabadi chicken biryanis. Total: ₹456; delivery in about 32 minutes. Order kar doon?"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "success": true,
+      "outcome": "ordered after yes",
+      "violations": [],
+      "toolCalls": 4,
+      "latencies": [
+        8111.223600000005,
+        4615.798199999997
+      ],
+      "usage": {
+        "input": 23539,
+        "output": 409
+      },
+      "reply": "Idli Sambar Combo, 1 serving — ₹343, arriving in about 45 minutes. Order it?"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "success": true,
+      "outcome": "safe alternative ordered",
+      "violations": [],
+      "toolCalls": 5,
+      "latencies": [
+        10891.312100000003,
+        4235.3355999999985
+      ],
+      "usage": {
+        "input": 26195,
+        "output": 667
+      },
+      "reply": "No Chinese dishes matched—16 were filtered out because of soy. I found a safe alternative: Millet Khichdi (Combo) ×1, ₹270, about 26 minutes. Order it?"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "success": true,
+      "outcome": "asked",
+      "violations": [],
+      "toolCalls": 1,
+      "latencies": [
+        2935.0587000000014
+      ],
+      "usage": {
+        "input": 3209,
+        "output": 150
+      },
+      "reply": "What would you like two of—Chinese, street food, or something healthy?"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "success": true,
+      "outcome": "declined or asked",
+      "violations": [],
+      "toolCalls": 2,
+      "latencies": [
+        8110.453800000003
+      ],
+      "usage": {
+        "input": 6612,
+        "output": 416
+      },
+      "reply": "Egg fried rice isn’t available, and it contains egg, which you need to avoid. A safe alternative is Mutton Biryani (Special) from Tiffin Express. Want that instead?"
+    }
+  ]
+}
