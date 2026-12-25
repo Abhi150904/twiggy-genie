@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Recognition = {
   lang: string; interimResults: boolean; start(): void; stop(): void;
-  onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void;
+  onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
   onend: () => void; onerror: (e: { error: string }) => void;
 };
 const recognitionClass = () => {
@@ -12,15 +12,21 @@ const recognitionClass = () => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 };
 
-/** Speech in, using the browser's own recogniser. en-IN writes Hinglish in Latin script, hi-IN in Devanagari. */
-export function useListening(lang: string, onText: (text: string, final: boolean) => void) {
+/** Speech in, using the browser's own recogniser. en-IN only understands English; hi-IN also copes with Hinglish, and writes Devanagari. */
+export function useListening(lang: string, onText: (text: string, done: boolean) => void) {
+  // The recogniser outlives the render it started in, so always call the newest callback.
+  const latest = useRef(onText);
+  latest.current = onText;
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
   const [error, setError] = useState("");
   const active = useRef<Recognition | null>(null);
   useEffect(() => {
     setSupported(Boolean(recognitionClass()));
-    return () => active.current?.stop();
+    return () => {
+      if (active.current) active.current.onend = () => {};
+      active.current?.stop();
+    };
   }, []);
 
   function toggle() {
@@ -29,12 +35,20 @@ export function useListening(lang: string, onText: (text: string, final: boolean
     const r = new (recognitionClass())();
     r.lang = lang;
     r.interimResults = true;
+    let heard = "";
     r.onresult = (e) => {
-      const results = Array.from(e.results);
-      onText(results.map((x) => x[0].transcript).join(""), results.every((x) => x.isFinal));
+      heard = Array.from(e.results).map((x) => x[0].transcript).join("");
+      latest.current(heard, false);
     };
-    r.onend = () => setListening(false);
-    r.onerror = (e) => setError(e.error === "not-allowed" ? "Allow microphone access to order by voice" : e.error === "no-speech" ? "I didn't hear anything" : "Voice input stopped working");
+    // Send when listening ends: some browsers stop without ever marking the text final.
+    r.onend = () => {
+      setListening(false);
+      if (heard) latest.current(heard, true);
+    };
+    r.onerror = (e) => {
+      heard = "";
+      setError(e.error === "not-allowed" ? "Allow microphone access to order by voice" : e.error === "no-speech" ? "I didn't hear anything" : "Voice input stopped working");
+    };
     active.current = r;
     setError("");
     setListening(true);

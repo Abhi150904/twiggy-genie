@@ -2,7 +2,8 @@ import type { ToolSet, UIMessage } from "ai";
 import type { User } from "./auth";
 import { listOrders, openCuisines } from "./commerce";
 
-const YES = /\b(yes|yep|yeah|yup|ok|okay|sure|confirm(ed)?|proceed|go ahead|place (it|the order|order)|order it|do it|done|haan?|han|ji|theek|thik|kar ?do|mangwa ?do|bilkul)\b|हाँ|हां|ठीक|जी/i;
+// "kar do" counts only at the start: "do kar do" means "make it two".
+const YES = /^\s*((order|ऑर्डर)\s+)?(kar ?do\b|कर दो)|\b(yes|yep|yeah|yup|ok|okay|sure|confirm(ed)?|proceed|go ahead|place (it|the order|order)|order it|do it|done|haan?|han|ji|theek|thik|bilkul)\b|हाँ|हां|ठीक|जी|यस|ओके|कन्फर्म/i;
 const NO = /\b(no|nope|not|don'?t|do not|wait|stop|cancel|nahi+n?|nahin|mat|ruko)\b|नहीं|मत|रुको/i;
 /** Did the user's own message agree to order? Decided in code: a missed yes only costs one more question. */
 export const isYes = (text: string) => YES.test(text) && !NO.test(text);

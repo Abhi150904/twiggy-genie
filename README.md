@@ -12,7 +12,7 @@ One Next.js app holds three pieces:
 
 Built with Next.js, TypeScript, Postgres, the official MCP SDK, the Vercel AI SDK and OpenAI. [ARCHITECTURE.md](ARCHITECTURE.md) covers the design, data model and trade-offs.
 
-Live link: _add after deployment_
+Live link: https://twiggy-genie-tan-nine.vercel.app
 
 ## Try it
 
@@ -21,7 +21,7 @@ Demo logins (password `twiggy-demo`): `veg@twiggy.test` (peanut allergy), `jain@
 ### Get a test token
 
 ```bash
-curl -X POST https://YOUR-APP/api/eval/token -H "Content-Type: application/json" \
+curl -X POST https://twiggy-genie-tan-nine.vercel.app/api/eval/token -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"twg_..."}
 ```
@@ -33,19 +33,19 @@ Each call makes a fresh user. To connect as your own account, log in and choose 
 MCP Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP/mcp --transport http --header "Authorization: Bearer twg_..." --method tools/list
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-tan-nine.vercel.app/mcp --transport http --header "Authorization: Bearer twg_..." --method tools/list
 ```
 
 Cursor (`.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-tan-nine.vercel.app/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
 
 Claude Desktop (`claude_desktop_config.json`), through the `mcp-remote` bridge:
 
 ```json
-{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization:${AUTH}"], "env": { "AUTH": "Bearer twg_..." } } } }
+{ "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-genie-tan-nine.vercel.app/mcp", "--header", "Authorization:${AUTH}"], "env": { "AUTH": "Bearer twg_..." } } } }
 ```
 
 Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.

@@ -44,7 +44,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
   const [cart, setCart] = useState<Cart>();
   const [orders, setOrders] = useState<Order[]>([]);
   const [input, setInput] = useState("");
-  const [lang, setLang] = useState("en-IN");
+  const [lang, setLang] = useState("hi-IN");
   const [aloud, setAloud] = useState(false);
   const [notice, setNotice] = useState("");
   const [token, setToken] = useState("");
@@ -69,9 +69,9 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
     setInput("");
     void sendMessage({ text });
   };
-  const voice = useListening(lang, (text, final) => {
+  const voice = useListening(lang, (text, done) => {
     setInput(text);
-    if (final) send(text);
+    if (done) send(text);
   });
 
   // Refetch the cart whenever a tool call finishes, so the panel follows Genie live.
@@ -132,7 +132,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
         </form>
         <div className="voice">
           {voice.supported && (
-            <label>I speak <select value={lang} onChange={(e) => setLang(e.target.value)}><option value="en-IN">English or Hinglish</option><option value="hi-IN">हिन्दी</option></select></label>
+            <label>I speak <select value={lang} onChange={(e) => setLang(e.target.value)}><option value="hi-IN">Hindi or Hinglish</option><option value="en-IN">English</option></select></label>
           )}
           <label><input type="checkbox" checked={aloud} onChange={(e) => setAloud(e.target.checked)} /> Read replies aloud</label>
           {voice.error && <span className="error" role="alert">{voice.error}</span>}
