@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/components/api";
+import { VegMark } from "@/components/cards";
 import { DietAndAllergens } from "@/components/profile-fields";
 import type { GroupView } from "@/lib/group";
 
@@ -77,7 +78,7 @@ export default function GroupPage() {
         <ul className="lines">
           {group.dishes.map((d) => (
             <li key={d.id}>
-              <span>{d.name}<br /><span className="muted">₹{d.price}, spice {d.spice_level} of 5{d.allergens.length > 0 && `, contains ${d.allergens.join(", ").replaceAll("_", " ")}`}</span></span>
+              <span><VegMark type={d.veg_type} /> {d.name}<br /><span className="muted">₹{d.price}, spice {d.spice_level} of 5{d.allergens.length > 0 && `, contains ${d.allergens.join(", ").replaceAll("_", " ")}`}</span></span>
               <button disabled={busy} aria-label={`Add ${d.name}, ₹${d.price}`} onClick={() => send(friend, d)}>Add</button>
             </li>
           ))}

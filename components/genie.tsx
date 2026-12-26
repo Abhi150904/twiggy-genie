@@ -2,10 +2,10 @@
 
 import { useChat } from "@ai-sdk/react";
 import type { DynamicToolUIPart, UIMessage } from "ai";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { Cart, Order } from "@/lib/schemas";
 import { api } from "./api";
-import { OrderCard, Receipt, statusLabel } from "./cards";
+import { OrderCard, Receipt, statusLabel, VegMark } from "./cards";
 import { GroupInvite } from "./group-invite";
 import { ProfileFields, type ProfileView, readProfile } from "./profile-fields";
 import { speak, useListening } from "./voice";
@@ -23,20 +23,43 @@ function suggestions() {
 
 type Output = { isError?: boolean; content?: { text?: string }[]; structuredContent?: Record<string, never> };
 
-/** One readable line per tool call; open it for the exact input and result. */
-function ToolCall({ part }: { part: DynamicToolUIPart }) {
+/** Steps the server stopped on purpose, in plain words. These are guardrails working, not failures. */
+const STOPS: Record<string, string> = {
+  unsafe_dish: "Kept an unsafe dish out", restaurant_closed: "That restaurant is closed", cart_changed: "Cart changed, so it needs a new preview",
+  limit_broken: "Over the limit you set", different_restaurant: "Another restaurant is already in the cart", bad_confirmation: "Needs a new preview",
+};
+
+function describe(part: DynamicToolUIPart) {
   const out = part.output as Output | undefined;
-  const failed = part.state === "output-error" || out?.isError;
-  const running = part.state !== "output-available" && part.state !== "output-error";
-  let note = "";
+  const text = part.errorText ?? out?.content?.[0]?.text ?? "";
+  const label = TOOL_LABELS[part.toolName] ?? part.toolName;
+  if (part.state !== "output-available" && part.state !== "output-error") return { text, label, running: true };
+  if (part.state === "output-error" || out?.isError) {
+    const stop = text.startsWith("Blocked:") ? "Waiting for your yes" : STOPS[/"code":"(\w+)"/.exec(text)?.[1] ?? ""];
+    return { text, label: stop ?? `Didn't work: ${label.toLowerCase()}`, note: stop };
+  }
   if (part.toolName === "search_restaurants" && out?.structuredContent) {
     const { total_matches, skipped } = out.structuredContent as unknown as { total_matches: number; skipped: { allergens: number; diet: number } };
-    note = `${total_matches} matched${skipped.allergens ? `, skipped ${skipped.allergens} dishes for allergens` : ""}${skipped.diet ? `, ${skipped.diet} for diet` : ""}`;
+    const unsafe = skipped.allergens + skipped.diet;
+    return { text, label: `${label} (${total_matches} matched, skipped ${skipped.allergens} dishes for allergens, ${skipped.diet} for diet)`, note: unsafe ? `skipped ${unsafe} dishes that don't fit you` : undefined };
   }
+  return { text, label };
+}
+
+/** Everything Genie did for one reply, folded into a line. Open it for each step's exact input and result. */
+function Trace({ parts }: { parts: DynamicToolUIPart[] }) {
+  const steps = parts.map((part) => ({ part, ...describe(part) }));
+  const running = steps.find((s) => s.running);
+  const notes = [...new Set(steps.map((s) => s.note).filter(Boolean))];
   return (
-    <details className={`tool ${failed ? "failed" : ""}`}>
-      <summary>{running ? "Working: " : failed ? "Blocked: " : ""}{TOOL_LABELS[part.toolName] ?? part.toolName}{note && ` (${note})`}</summary>
-      <pre>{part.toolName}({JSON.stringify(part.input ?? {}, null, 1)}){"\n\n"}{part.errorText ?? out?.content?.[0]?.text ?? ""}</pre>
+    <details className="tool">
+      <summary>{running ? `Working: ${running.label.toLowerCase()}` : [`${steps.length} ${steps.length === 1 ? "step" : "steps"}`, ...notes].join(" · ")}</summary>
+      {steps.map(({ part, label, text }) => (
+        <details key={part.toolCallId}>
+          <summary>{label}</summary>
+          <pre>{part.toolName}({JSON.stringify(part.input ?? {}, null, 1)}){"\n\n"}{text}</pre>
+        </details>
+      ))}
     </details>
   );
 }
@@ -49,6 +72,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
   const [aloud, setAloud] = useState(false);
   const [notice, setNotice] = useState("");
   const [token, setToken] = useState("");
+  const [cartOpen, setCartOpen] = useState(false); // phones only: the cart is always visible on wide screens
   const dialog = useRef<HTMLDialogElement>(null);
   const connect = useRef<HTMLDialogElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -68,6 +92,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
   const send = (text: string) => {
     if (!text.trim() || busy) return;
     setInput("");
+    setCartOpen(false);
     void sendMessage({ text });
   };
   const voice = useListening(lang, (text, done) => {
@@ -86,13 +111,16 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
   const setQuantity = (dish_id: string, quantity: number) =>
     api<Cart>("/api/cart", "POST", { dish_id, quantity, mode: "set" }).then(setCart, (e: Error) => setNotice(e.message));
 
+  const past = [...new Set(orders.filter((o) => o.status !== "CANCELLED").map((o) => `${o.items.map((i) => `${i.quantity} ${i.name}`).join(" and ")} from ${o.restaurant.name}`))].slice(0, 2);
+  const count = cart?.items.reduce((n, i) => n + i.quantity, 0) ?? 0;
+
   return (
     <div className="app">
       <header>
         <p className="brand">Twiggy Genie</p>
         <nav>
           <button onClick={() => dialog.current?.showModal()}>Profile</button>
-          <button onClick={() => connect.current?.showModal()}>Use in Claude or Cursor</button>
+          <button onClick={() => connect.current?.showModal()}><span className="wide">Use in Claude or Cursor</span><span className="narrow">Connect</span></button>
           <button onClick={() => api("/api/auth/logout", "POST").then(reload, (e: Error) => setNotice(e.message))}>Log out</button>
         </nav>
       </header>
@@ -103,22 +131,29 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
             <div className="empty">
               <h1>What are you in the mood for?</h1>
               <p>I will only suggest food that fits your profile: {profile.diet}{profile.allergens.length ? `, no ${profile.allergens.join(", ").replaceAll("_", " ")}` : ""}.</p>
-              <div className="chips">{suggestions().map((s) => <button key={s} onClick={() => send(s)}>{s}</button>)}</div>
+              {voice.supported && <button className={`mic ${voice.listening ? "live" : ""}`} aria-pressed={voice.listening} onClick={voice.toggle}>{voice.listening ? "Listening, tap to stop" : "Speak your order"}</button>}
+              <div className="ideas">{suggestions().map((s) => <button key={s} onClick={() => send(s)}>{s}</button>)}</div>
+              {past.length > 0 && (
+                <>
+                  <h2>Order again</h2>
+                  <div className="ideas">{past.map((p) => <button key={p} onClick={() => send(`Order ${p} again`)}>{p}</button>)}</div>
+                </>
+              )}
             </div>
           )}
           {messages.map((m, mi) => (
             <article key={m.id} className={m.role}>
+              {m.parts.some((p) => p.type === "dynamic-tool") && <Trace parts={m.parts.filter((p) => p.type === "dynamic-tool")} />}
               {m.parts.map((p, i) => {
                 if (p.type === "text") return p.text && <p key={i} className="text">{p.text.replaceAll("**", "")}</p>;
                 if (p.type !== "dynamic-tool") return null;
                 const data = (p.output as Output | undefined)?.structuredContent as never;
                 const last = !m.parts.slice(i + 1).some((x) => x.type === "dynamic-tool" && x.toolName === p.toolName);
                 return (
-                  <div key={p.toolCallId}>
-                    <ToolCall part={p} />
+                  <Fragment key={p.toolCallId}>
                     {p.toolName === "preview_order" && data && last && <Receipt preview={data} active={mi === messages.length - 1 && !busy} onYes={() => send("Yes, place it")} />}
                     {p.toolName === "place_order" && data && (data as { order: Order | null }).order && <OrderCard initial={(data as { order: Order }).order} onChange={refresh} />}
-                  </div>
+                  </Fragment>
                 );
               })}
             </article>
@@ -134,7 +169,7 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
         </form>
         <div className="voice">
           {voice.supported && (
-            <label>I speak <select value={lang} onChange={(e) => setLang(e.target.value)}><option value="hi-IN">Hindi or Hinglish</option><option value="en-IN">English</option></select></label>
+            <label><span className="wide">I speak</span> <select aria-label="Language you speak" value={lang} onChange={(e) => setLang(e.target.value)}><option value="hi-IN">Hindi or Hinglish</option><option value="en-IN">English</option></select></label>
           )}
           <label><input type="checkbox" checked={aloud} onChange={(e) => setAloud(e.target.checked)} /> Read replies aloud</label>
           {voice.error && <span className="error" role="alert">{voice.error}</span>}
@@ -142,38 +177,43 @@ export function Genie({ profile, reload }: { profile: ProfileView; reload: () =>
       </main>
 
       <aside>
-        <h2>Cart</h2>
         {notice && <p className="error" role="alert">{notice} <button className="link" onClick={() => setNotice("")}>Dismiss</button></p>}
-        {!cart?.items.length ? <p className="muted">Empty. Ask Genie for something.</p> : (
-          <>
-            <p className="muted">{cart.restaurant?.name}, about {cart.eta_minutes} min</p>
-            <ul className="lines">
-              {cart.items.map((i) => (
-                <li key={i.dish_id}>
-                  <span>{i.name}
-                    {addedBy[i.dish_id] && <span className="muted"><br />Added by {addedBy[i.dish_id].join(", ")}</span>}
-                    <span className="stepper">
-                      <button aria-label={`One less ${i.name}`} disabled={busy} onClick={() => setQuantity(i.dish_id, i.quantity - 1)}>−</button>
-                      {i.quantity}
-                      <button aria-label={`One more ${i.name}`} disabled={busy || i.quantity >= 50} onClick={() => setQuantity(i.dish_id, i.quantity + 1)}>+</button>
+        <button className="cart-bar" aria-expanded={cartOpen} aria-controls="cart" onClick={() => setCartOpen(!cartOpen)}>
+          <span>{count ? `${count} ${count === 1 ? "item" : "items"}, ₹${cart?.total}` : "Cart is empty"}</span><span>{cartOpen ? "Close" : count ? "View cart" : orders.length ? "Past orders" : ""}</span>
+        </button>
+        <div id="cart" className={cartOpen ? "open" : ""}>
+          <h2>Cart</h2>
+          {!cart?.items.length ? <p className="muted">Empty. Ask Genie for something.</p> : (
+            <>
+              <p className="muted">{cart.restaurant?.name}, about {cart.eta_minutes} min</p>
+              <ul className="lines">
+                {cart.items.map((i) => (
+                  <li key={i.dish_id}>
+                    <span><VegMark type={i.veg_type} /> {i.name}
+                      {addedBy[i.dish_id] && <span className="muted"><br />Added by {addedBy[i.dish_id].join(", ")}</span>}
+                      <span className="stepper">
+                        <button aria-label={`One less ${i.name}`} disabled={busy} onClick={() => setQuantity(i.dish_id, i.quantity - 1)}>−</button>
+                        {i.quantity}
+                        <button aria-label={`One more ${i.name}`} disabled={busy || i.quantity >= 50} onClick={() => setQuantity(i.dish_id, i.quantity + 1)}>+</button>
+                      </span>
                     </span>
-                  </span>
-                  <span>₹{i.line_total}</span>
-                </li>
-              ))}
-              <li className="total"><span>Total</span><span>₹{cart.total}</span></li>
-            </ul>
-            {cart.over_budget && <p className="warn-text">Over your ₹{cart.budget} budget. Genie will ask twice.</p>}
-            <button className="primary" disabled={busy} onClick={() => send("Preview my cart")}>Review order</button>
-          </>
-        )}
-        <GroupInvite cart={cart} onAddedBy={setAddedBy} onChange={refresh} />
-        {orders.length > 0 && (
-          <>
-            <h2>Recent orders</h2>
-            <ul className="lines">{orders.slice(0, 5).map((o) => <li key={o.order_id}><span>{o.restaurant.name}<br /><span className="muted">{statusLabel(o.status)}</span></span><span>₹{o.total}</span></li>)}</ul>
-          </>
-        )}
+                    <span>₹{i.line_total}</span>
+                  </li>
+                ))}
+                <li className="total"><span>Total</span><span>₹{cart.total}</span></li>
+              </ul>
+              {cart.over_budget && <p className="warn-text">Over your ₹{cart.budget} budget. Genie will ask twice.</p>}
+              <button className="primary" disabled={busy} onClick={() => send("Preview my cart")}>Review order</button>
+            </>
+          )}
+          <GroupInvite cart={cart} onAddedBy={setAddedBy} onChange={refresh} />
+          {orders.length > 0 && (
+            <>
+              <h2>Recent orders</h2>
+              <ul className="lines">{orders.slice(0, 5).map((o) => <li key={o.order_id}><span>{o.restaurant.name}<br /><span className="muted">{statusLabel(o.status)}</span></span><span>₹{o.total}</span></li>)}</ul>
+            </>
+          )}
+        </div>
       </aside>
 
       <dialog ref={dialog} aria-label="Profile">

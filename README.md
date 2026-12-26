@@ -16,7 +16,7 @@ Live link: https://twiggy-genie-tan-nine.vercel.app
 
 ## Try it
 
-Demo logins (password `twiggy-demo`): `veg@twiggy.test` (peanut allergy), `jain@twiggy.test` (gluten allergy), `nonveg@twiggy.test` (shellfish allergy).
+Press a "Try it now" button on the login page to open a new demo account. To use a fixed account instead, there are three demo logins (password `twiggy-demo`): `veg@twiggy.test` (peanut allergy), `jain@twiggy.test` (gluten allergy), `nonveg@twiggy.test` (shellfish allergy).
 
 ### Get a test token
 

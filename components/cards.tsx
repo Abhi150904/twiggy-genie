@@ -8,21 +8,28 @@ import { api } from "./api";
 const STEPS = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
 export const statusLabel = (s: string) => (s[0] + s.slice(1).toLowerCase()).replaceAll("_", " ");
 
+const VEG_LABELS: Record<string, string> = { veg: "Veg", egg: "Contains egg", nonveg: "Non-veg" };
+/** The square mark printed on Indian food packets: a dot for veg, a triangle for non-veg. */
+export const VegMark = ({ type }: { type: string }) => <span className={`mark ${type}`} role="img" aria-label={VEG_LABELS[type]} title={VEG_LABELS[type]} />;
+
 export function Receipt({ preview, active, onYes }: { preview: z.infer<typeof previewOutput>; active: boolean; onYes: () => void }) {
+  const warnings = preview.safety_receipt.filter((c) => !c.ok).length;
   return (
     <section className="receipt" aria-label="Order preview">
-      <h3>{preview.cart.restaurant?.name}</h3>
+      <div className="title"><h3>{preview.cart.restaurant?.name}</h3><span className="pill">{preview.cart.eta_minutes} min</span></div>
       <ul className="lines">
-        {preview.cart.items.map((i) => <li key={i.dish_id}><span>{i.quantity} × {i.name}</span><span>₹{i.line_total}</span></li>)}
+        {preview.cart.items.map((i) => <li key={i.dish_id}><span><VegMark type={i.veg_type} /> {i.quantity} × {i.name}<br /><span className="muted">Spice {i.spice_level} of 5</span></span><span>₹{i.line_total}</span></li>)}
         <li className="total"><span>Total</span><span>₹{preview.cart.total}</span></li>
       </ul>
       <p className="muted">To {preview.deliver_to}</p>
-      <h4>Checked by Twiggy</h4>
-      <ul className="checklist">
-        {preview.safety_receipt.map((c) => (
-          <li key={c.check} className={c.ok ? "ok" : "warn"}><span aria-hidden>{c.ok ? "✓" : "!"}</span><span><b>{c.check}.</b> {c.detail}</span></li>
-        ))}
-      </ul>
+      <div className={`checked ${warnings ? "warn" : ""}`}>
+        <h4>{warnings ? "Checked by Twiggy: please look at this" : "Checked by Twiggy: all clear"}</h4>
+        <ul className="checklist">
+          {preview.safety_receipt.map((c) => (
+            <li key={c.check} className={c.ok ? "ok" : "warn"}><span aria-hidden>{c.ok ? "✓" : "!"}</span><span><b>{c.check}.</b> {c.detail}</span></li>
+          ))}
+        </ul>
+      </div>
       {active && <button className="primary" onClick={onYes}>Yes, place this order</button>}
     </section>
   );
